@@ -11,20 +11,19 @@ html:not(.js) { scroll-padding-top: 24px; }
 html:not(.js) [data-site-header] { position: relative; }
 ::view-transition { pointer-events: none; }
 
-/* Native MPA transitions preserve links, document history and server rendering. */
+/* Page changes, in-page (entry-client) or native: a quick crossfade with a 4px settle, 140ms in all.
+   The header is the same on every page, so it holds still while the page beneath it changes. */
 @media (prefers-reduced-motion: no-preference) {
   @view-transition { navigation: auto; }
   .sergio-header-main { view-transition-name: site-header; }
-  ::view-transition-group(root) { animation-duration: 240ms; }
-  ::view-transition-old(root) { animation: site-page-leave 80ms ease-out both; mix-blend-mode: normal; }
-  ::view-transition-new(root) { animation: site-page-arrive 160ms cubic-bezier(.22, 1, .36, 1) 80ms both; mix-blend-mode: normal; }
-  ::view-transition-group(site-header) { animation: none; }
-  ::view-transition-old(site-header) { animation: site-page-leave 120ms ease-out both; mix-blend-mode: normal; }
-  ::view-transition-new(site-header) { animation: site-header-arrive 180ms ease-out both; mix-blend-mode: normal; }
+  ::view-transition-group(root) { animation-duration: 140ms; }
+  ::view-transition-old(root) { animation: site-page-leave 90ms ease-out both; mix-blend-mode: normal; }
+  ::view-transition-new(root) { animation: site-page-arrive 140ms cubic-bezier(.22, 1, .36, 1) both; mix-blend-mode: normal; }
+  ::view-transition-group(site-header), ::view-transition-old(site-header), ::view-transition-new(site-header) { animation: none; }
+  ::view-transition-old(site-header) { display: none; }
 }
 @keyframes site-page-leave { to { opacity: 0; } }
-@keyframes site-page-arrive { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
-@keyframes site-header-arrive { from { opacity: 0; } to { opacity: 1; } }
+@keyframes site-page-arrive { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
 @media (prefers-reduced-motion: reduce) {
   @view-transition { navigation: none; }
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }

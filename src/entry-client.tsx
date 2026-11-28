@@ -1,4 +1,5 @@
-import { StrictMode, useEffect, useState, type ComponentType } from 'react'
+import { StrictMode, useEffect, useRef, useState, type ComponentType } from 'react'
+import { flushSync } from 'react-dom'
 import { hydrateRoot } from 'react-dom/client'
 import { App } from './App'
 import { installScrollNavigation } from './scroll-navigation'
@@ -45,29 +46,53 @@ const pages: Record<string, () => Promise<ComponentType>> = {
   '/book/pay/': () => import('./booking/StatusPages').then((m) => m.MockCheckout),
 }
 
+type StartViewTransition = (update: () => void) => unknown
+/**
+ * A brief crossfade between pages, started only once the next page's code is in hand. Prefetching keeps that
+ * instant, so the animation never waits on the network; without the API, with reduced motion, on back/forward and
+ * within one page, the swap stays instant.
+ */
+function commit(update: () => void, animate: boolean) {
+  const start = (document as Document & { startViewTransition?: StartViewTransition }).startViewTransition
+  if (!animate || !start || document.visibilityState !== 'visible' || matchMedia('(prefers-reduced-motion: reduce)').matches) { update(); return }
+  try { start.call(document, () => flushSync(update)) } catch { update() }
+}
+
 function RoutedApp({ initialPath, initialPage }: { initialPath: string; initialPage: ComponentType }) {
   const [route, setRoute] = useState({ path: initialPath, Page: initialPage }), [error, setError] = useState('')
+  const shown = useRef(initialPath)
   useEffect(() => {
-    let request = 0
-    const load = async () => {
+    let request = 0, linked = false
+    const load = async (how: 'link' | 'program' | 'history' | 'initial') => {
       const path = location.pathname, loader = pages[path]
       if (!loader) return
       const own = ++request
-      try { const Page = await loader(); if (own === request) { setError(''); setRoute({ path, Page }); document.title = path.startsWith('/dashboard/') ? 'Your evenings | Chef Sergio & Co.' : path.startsWith('/account/') || path.startsWith('/admin/') ? 'Your account | Chef Sergio & Co.' : document.title } }
-      catch { if (own === request) setError('This page could not be opened. Check your connection and try again.') }
+      try {
+        const Page = await loader()
+        if (own !== request) return
+        // A followed link starts the new page at its top; the old page keeps its place until the swap.
+        commit(() => {
+          setError(''); setRoute({ path, Page }); shown.current = path
+          if (how === 'link') scrollTo({ top: 0, left: 0, behavior: 'instant' })
+        }, (how === 'link' || how === 'program') && path !== shown.current)
+        document.title = path.startsWith('/dashboard/') ? 'Your evenings | Chef Sergio & Co.' : path.startsWith('/account/') || path.startsWith('/admin/') ? 'Your account | Chef Sergio & Co.' : document.title
+      }
+      catch { if (own === request) { setError('This page could not be opened. Check your connection and try again.'); if (how === 'link') scrollTo({ top: 0, left: 0, behavior: 'instant' }) } }
     }
+    const navigate = () => { const how = linked ? 'link' : 'program'; linked = false; void load(how) }
+    const traverse = () => { linked = false; void load('history') }
     const click = (event: MouseEvent) => {
       if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
       const target = event.target instanceof Element ? event.target.closest<HTMLAnchorElement>('a[href]') : null
       if (!target || target.hasAttribute('download') || target.target || target.hasAttribute('data-native-navigation')) return
       const url = new URL(target.href, location.href)
       if (url.origin !== location.origin || !pages[url.pathname] || (url.pathname === location.pathname && url.search === location.search && url.hash)) return
-      event.preventDefault(); history.pushState(null, '', url.pathname + url.search + url.hash); window.dispatchEvent(new Event('site:navigate')); scrollTo(0, 0)
+      event.preventDefault(); history.pushState(null, '', url.pathname + url.search + url.hash); linked = true; window.dispatchEvent(new Event('site:navigate'))
     }
-    document.addEventListener('click', click); window.addEventListener('site:navigate', load); window.addEventListener('popstate', load)
+    document.addEventListener('click', click); window.addEventListener('site:navigate', navigate); window.addEventListener('popstate', traverse)
     // A callback child can navigate during its first effect, before this parent effect installs.
-    if (location.pathname !== initialPath) void load()
-    return () => { ++request; document.removeEventListener('click', click); window.removeEventListener('site:navigate', load); window.removeEventListener('popstate', load) }
+    if (location.pathname !== initialPath) void load('initial')
+    return () => { ++request; document.removeEventListener('click', click); window.removeEventListener('site:navigate', navigate); window.removeEventListener('popstate', traverse) }
   }, [])
   return <>{error && <p role="alert" className="notice">{error} <a href={location.href} data-native-navigation>Reload page</a></p>}<App path={route.path} Page={route.Page}/></>
 }
