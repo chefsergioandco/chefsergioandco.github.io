@@ -60,15 +60,20 @@ function Input({ id, label, error, hint, ...props }: { id: string; label: string
  * The one-screen booking. On a product page the format is set by the page; on /book/ the party size decides which
  * formats are offered. Everything for the menu conversation is asked after the deposit, on the booking page.
  */
-export function QuickBooking({ format: fixed, initialState, onDraft, onMoreDetails, onReceived, getDraftIdentity, registerRecovery }: { format?: FormatKey; initialState?: QuickState; onDraft?: (state: QuickState) => void; onMoreDetails?: (state: QuickState) => void; onReceived?: () => void; getDraftIdentity?: () => string | undefined; registerRecovery?: (handler: (result: PublicHoldResult) => Promise<void>, ownerId: string) => () => void }) {
-  const [s, setState] = useState<QuickState>({ ...QUICK_EMPTY, format: fixed, ...initialState })
+export function QuickBooking({ format: fixed, initialState, savedContact, savedOn, onDraft, onMoreDetails, onReceived, getDraftIdentity, registerRecovery }: { format?: FormatKey; initialState?: QuickState; savedContact?: { name: string; email: string; phone: string }; savedOn?: string; onDraft?: (state: QuickState) => void; onMoreDetails?: (state: QuickState) => void; onReceived?: () => void; getDraftIdentity?: () => string | undefined; registerRecovery?: (handler: (result: PublicHoldResult) => Promise<void>, ownerId: string) => () => void }) {
+  // A restored draft keeps the page's format when it had none, and never brings back a date that has passed.
+  const [s, setState] = useState<QuickState>(() => {
+    const restored = { ...QUICK_EMPTY, ...initialState, format: initialState?.format ?? fixed }
+    return restored.date && restored.date < todayET() ? { ...restored, date: undefined, time: undefined } : restored
+  })
+  const [contactOffered, setContactOffered] = useState(!!savedContact)
   const [config, setConfig] = useState<PlanningConfig | null>(null), [configError, setConfigError] = useState(''), [configRetry, setConfigRetry] = useState(0)
   const [plan, setPlan] = useState<Plan | undefined>(() => fixed ?? planOf(initialState?.format))
   // Loaded months of open evenings, keyed by format and month, so moving back and forth doesn't reload them.
   const [openMonths, setOpenMonths] = useState<Record<string, Availability>>({}), [availabilityError, setAvailabilityError] = useState(''), [availabilityRetry, setAvailabilityRetry] = useState(0)
-  const [shownMonth, setShownMonth] = useState(() => initialState?.dateMode === 'exact' && initialState.date ? initialState.date.slice(0, 7) : todayET().slice(0, 7))
+  const [shownMonth, setShownMonth] = useState(() => s.dateMode === 'exact' && s.date ? s.date.slice(0, 7) : todayET().slice(0, 7))
   // Until the guest moves the calendar, it opens on the month of Sergio's next open evening.
-  const browsed = useRef(!!initialState?.date)
+  const browsed = useRef(!!s.date)
   const [errors, setErrors] = useState<Record<string, string>>({}), [submissionError, setSubmissionError] = useState(''), [busy, setBusy] = useState(false)
   const [honeypot, setHoneypot] = useState(''), [giftOpen, setGiftOpen] = useState(false), [switched, setSwitched] = useState('')
   const [friendCode, setFriendCode] = useState<FriendCode | null>(null), [friend, setFriend] = useState<FriendInvite | null>(null), [friendNotice, setFriendNotice] = useState('')
@@ -159,6 +164,9 @@ export function QuickBooking({ format: fixed, initialState, onDraft, onMoreDetai
     set({ format: formatFor, where: formatFor !== 'dinner' && s.where === 'his' ? 'home' : s.where })
     track('booking_plan', { plan: next })
   }
+  // A restored or linked date that Sergio has since filled is let go rather than shown as chosen.
+  const chosenMonth = s.dateMode === 'exact' && s.date ? openMonths[monthKey(s.date.slice(0, 7))] : undefined
+  useEffect(() => { if (chosenMonth && s.date && !chosenMonth.days.some(day => day.date === s.date && day.times.length)) setState(previous => ({ ...previous, date: undefined, time: undefined })) }, [chosenMonth, s.date])
   // A prefilled date gets its usual start time once the open times are known.
   useEffect(() => { if (s.date && !s.time && times.length) setState(previous => ({ ...previous, time: preferredTime(times) })) }, [s.date, s.time, times.join()])
 
@@ -304,6 +312,7 @@ export function QuickBooking({ format: fixed, initialState, onDraft, onMoreDetai
       {site.features.sergiosTable && format === 'dinner' && <Chip checked={s.where === 'his'} onClick={() => set({ where: 'his' })}>At Sergio’s table</Chip>}
     </Group>}
 
+    {savedContact && contactOffered && !s.name && !s.email && <button type="button" className="link quick-saved-contact" onClick={() => { setContactOffered(false); set({ name: savedContact.name, email: savedContact.email, phone: savedContact.phone }) }}>Use the contact details you entered{savedOn ? ` on ${savedOn}` : ''}</button>}
     <div className="quick-contact">
       <Input id="f-name" label="Your name" autoComplete="name" maxLength={150} value={s.name} onChange={event => set({ name: event.target.value })} error={errors.name}/>
       <Input id="f-email" label="Email" type="email" inputMode="email" autoComplete="email" maxLength={254} value={s.email} onChange={event => set({ email: event.target.value })} error={errors.email}/>
