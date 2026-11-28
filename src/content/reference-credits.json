@@ -70,28 +70,28 @@
    {
     "w": 640,
     "file": "reference/guests-at-table-640.webp",
-    "sha256": "ed45de16b933122e67d1ba1489cc8d21ea21e689c863a3aa88d21d67452a0177",
-    "bytes": 39296
+    "sha256": "0ace41618c8db266850bd476c1d897f274c29d129f94f1945077f4b241e4cd01",
+    "bytes": 35388
    },
    {
     "w": 960,
     "file": "reference/guests-at-table-960.webp",
-    "sha256": "a386e76328c97ea72aa74a7a8e2ebbda2c8395c37792a0726e60cc13ed6f0e02",
-    "bytes": 68434
+    "sha256": "eb760654e0d0a24d7b25bda726a16e41adb0dfbdda00d74dc2b94d3e0b548411",
+    "bytes": 56564
    },
    {
     "w": 1280,
     "file": "reference/guests-at-table-1280.webp",
-    "sha256": "c339fe0d2ae47e67785e1103753cc4a1045bd01ddddbde198f6d81650cf29222",
-    "bytes": 95858
+    "sha256": "12d37e825257541adc3519f4f7b964a07589dbd8572433924ae128dd37e53858",
+    "bytes": 82316
    }
   ],
-  "title": "Indian dinner party - Table 1",
-  "creator": "nickgraywfu",
-  "license": "by-sa",
-  "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
-  "landing": "https://www.flickr.com/photos/35034365374@N01/2284683016",
-  "provider": "flickr",
+  "title": "Free Thanksgiving table image",
+  "creator": "rawpixel",
+  "license": "cc0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "landing": "https://www.rawpixel.com/image/5924911/photo-image-background-christmas-public-domain",
+  "provider": "rawpixel",
   "aspect": "3:2",
   "shape": null
  },
@@ -102,28 +102,28 @@
    {
     "w": 640,
     "file": "reference/class-hands-640.webp",
-    "sha256": "0aa7f03da46c3bf53c21f5e8d547371125fa1c57a455853f4038dcb39f247cd9",
-    "bytes": 28284
+    "sha256": "e926269e5e30840b0a295ef19953656ab50b0afe0951f9a70c6e92107e66bf3f",
+    "bytes": 31404
    },
    {
     "w": 960,
     "file": "reference/class-hands-960.webp",
-    "sha256": "660426d6a70fe741cfeb2af0b972faffeea9e590d0aa92bdb556981754de52b4",
-    "bytes": 44592
+    "sha256": "6092569551aabba6ee5362e211ca01791a5500b1c857bd3e54432f542b7e2c56",
+    "bytes": 50476
    },
    {
     "w": 1280,
     "file": "reference/class-hands-1280.webp",
-    "sha256": "6fafead366a130599fbfa18882f2e3b4d1ef622bdfa89e68f03ec3bd3c67ea6d",
-    "bytes": 62046
+    "sha256": "7953b0a762d0d8e71c01a8c50877de93151d12ea2f831becb7a23ff8204ce278",
+    "bytes": 69866
    }
   ],
-  "title": "Cooking 02",
-  "creator": "akeg",
-  "license": "by-sa",
-  "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
-  "landing": "https://www.flickr.com/photos/88583398@N00/2719986740",
-  "provider": "flickr",
+  "title": "Couple Cooking",
+  "creator": "Direct Media",
+  "license": "cc0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "landing": "https://stocksnap.io/photo/couple-cooking-QAD9KGYEFK",
+  "provider": "StockSnap",
   "aspect": "3:2",
   "shape": null
  },
@@ -134,28 +134,28 @@
    {
     "w": 640,
     "file": "reference/catering-table-640.webp",
-    "sha256": "b82abd1682f84873a7d7532d29621879d6ef2d2ed7af5f9d913cab4060441e75",
-    "bytes": 37560
+    "sha256": "ba2d250dc4639f2c80198c9e1acb6cdf5b97953fdf72a68b6a93ea835f48ffb2",
+    "bytes": 36940
    },
    {
     "w": 960,
     "file": "reference/catering-table-960.webp",
-    "sha256": "c9bbd1f6f2ec70593b0f019d97cc7564c455b93451d7aab7919e5c67cd6e19e6",
-    "bytes": 65646
+    "sha256": "961b98a8504ae33e63c0c8a7fab709432813ce7339a7223bfc7db37bc3a7e668",
+    "bytes": 60604
    },
    {
     "w": 1280,
     "file": "reference/catering-table-1280.webp",
-    "sha256": "702e687758cb2ab2e9d6e6c35d04c7480f01e05a141c3a5659e057e6f3e2a78c",
-    "bytes": 88276
+    "sha256": "91500c152eec648c8adc7be5a225fd217a2db2f01be92a8a0e7dfa0c91c5ecd8",
+    "bytes": 83486
    }
   ],
-  "title": "Table Setting",
-  "creator": "Tracy Hunter",
-  "license": "by",
-  "license_url": "https://creativecommons.org/licenses/by/2.0/",
-  "landing": "https://www.flickr.com/photos/11121785@N00/133891501",
-  "provider": "flickr",
+  "title": "Table Setup",
+  "creator": "WDnet Studio",
+  "license": "cc0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "landing": "https://stocksnap.io/photo/table-setup-IDMY0C7HYT",
+  "provider": "StockSnap",
   "aspect": "3:2",
   "shape": null
  },
@@ -358,28 +358,28 @@
    {
     "w": 640,
     "file": "reference/sergios-table-640.webp",
-    "sha256": "799a3c4615c6b0f2dd116b375f8f366e1ec2c4ae77bcaaf8269e3b880522f17a",
-    "bytes": 53962
+    "sha256": "33394ac6b960f5a27eeba32a649013ea4efb8b364aec130179e56890544d73c6",
+    "bytes": 31674
    },
    {
     "w": 960,
     "file": "reference/sergios-table-960.webp",
-    "sha256": "558326a3b2d25e28fca49347c5c344710788f8746094540e614c76ba41a972ce",
-    "bytes": 102646
+    "sha256": "65e7b6dfad16cebbe21a78989cb13f1f437a2e06af284cc16ab8504cdaaa3da2",
+    "bytes": 52016
    },
    {
     "w": 1280,
     "file": "reference/sergios-table-1280.webp",
-    "sha256": "77810b9b59f771567a75283f52d2c5f38e22ef7a0ea2a310ec5b3d4d3f5f6f28",
-    "bytes": 169664
+    "sha256": "54300017a640f42a9fc5140b655ff1602c0b88ef5a9353dd8ef2ed9ced72405b",
+    "bytes": 72958
    }
   ],
-  "title": "Breakfast in Île d'Orléans 072.jpg",
-  "creator": "Wilfredor",
+  "title": "Food Eat",
+  "creator": "Brooke Lark",
   "license": "cc0",
-  "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-  "landing": "https://commons.wikimedia.org/wiki/File:Breakfast_in_%C3%8Ele_d%27Orl%C3%A9ans_072.jpg",
-  "provider": "Wikimedia Commons",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "landing": "https://stocksnap.io/photo/food-eat-3J13XAT5LM",
+  "provider": "StockSnap",
   "aspect": "3:2",
   "shape": null
  },

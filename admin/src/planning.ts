@@ -6,7 +6,12 @@ export type BookingSettings = {
   interviewScheduling: 'undecided' | 'self_schedule' | 'sergio_arranges';
   interviewSlots: { id: string; at: string }[]; policyVersion: number;
   ceilingIncludes: string; laterCancellationPolicy: string; tableCancellationPolicy: string;
+  /** Dishes shown one at a time on the public dinner and catering pages. Unset or empty uses the captured menu. */
+  menuHighlights?: string[];
 }
+/** Sergio's dishes as captured from his current site (content/menu.source.json), shown until he lists his own. */
+export const CAPTURED_MENU_HIGHLIGHTS = ['Seafood Vol-au-Vent', 'Lobster Bisque', 'Seafood Paella', 'Beef Stroganoff', 'Thai Chicken Curry']
+export const MENU_HIGHLIGHTS_MAX = 30, MENU_HIGHLIGHT_LENGTH = 80
 export const defaultBookingSettings = (): BookingSettings => ({
   partyBands: [
     { id: 'small', label: '1–6 guests', min: 1, max: 6, deposit: null },

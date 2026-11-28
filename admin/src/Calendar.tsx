@@ -6,14 +6,16 @@ import './Calendar.css'
 import TableQuorum from './TableQuorum'
 import BookingSettings from './BookingSettings'
 import {quorumFor} from './operations'
+import { clearNightTemplateHash } from './night-template'
 import { calendarClosedReason, MINIMUM_NOTICE_DAYS, occupiesDate, scheduleConflictReason } from './calendar-policy'
 
 const weekdays = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
 const isoDate = (date: Date) => `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`
 const longDate = (date: string) => dateLabel(date, { weekday: 'long', month: 'long', day: 'numeric' })
+const twoWeeksFrom = (day: string) => { const d = new Date(day + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + 14); return d.toISOString().slice(0, 10) }
 const newNight = (today:string): Night => ({ id: crypto.randomUUID(), title: '', date: today, time: '19:00', seats: 8, booked: 0, minimum: 6, price: 0, cutoff: 72, menu: '', status: 'draft' })
 
-export default function Calendar({initialTab='calendar',initialPanel,embedded=false}:{initialTab?:'calendar'|'nights';initialPanel?:'booking-setup'|'working-hours';embedded?:boolean}) {
+export default function Calendar({initialTab='calendar',initialPanel,initialNight,embedded=false}:{initialTab?:'calendar'|'nights';initialPanel?:'booking-setup'|'working-hours';initialNight?:Partial<Night>|null;embedded?:boolean}) {
   const { state, update, notify, businessDate: today, pending, capabilities } = useAdmin()
   const [tab, setTab] = useState<'calendar' | 'nights'>(initialTab)
   const [month, setMonth] = useState(new Date(today + 'T12:00:00'))
@@ -24,7 +26,8 @@ export default function Calendar({initialTab='calendar',initialPanel,embedded=fa
   const [hoursModal, setHoursModal] = useState(false)
   const [bookingSetup, setBookingSetup] = useState(false)
   const [hours, setHours] = useState(state.availability)
-  const [nightForm, setNightForm] = useState<Night | null>(null)
+  const [nightForm, setNightForm] = useState<Night | null>(() => initialNight ? { ...newNight(twoWeeksFrom(isoDate(new Date()))), ...initialNight } : null)
+  useEffect(() => { if (initialNight) clearNightTemplateHash() }, [])
   const [publishTarget, setPublishTarget] = useState<Night | null>(null)
   const [unpublishTarget, setUnpublishTarget] = useState<Night | null>(null)
   const [error, setError] = useState('')

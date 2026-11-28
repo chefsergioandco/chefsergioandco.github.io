@@ -3,11 +3,12 @@ import { Icon, type IconName } from '../components/Icons'
 import { MenuCard } from '../components/MenuCard'
 import { CtaButton, CtaLink } from '../components/CallToAction'
 import { href } from '../components/ui'
-import { site } from '../content/site'
+import { IS_PROTOTYPE, site } from '../content/site'
 import { BookingAccountAccess } from '../components/AccountAccess'
 import { api } from './api'
 import { clock, ics, longDate, money } from './format'
 import { NightList } from './TableNights'
+import { NightPlaceholders } from './NightPlaceholders'
 import type { BookingReceipt, Night, PlanningConfig } from './types'
 import '../components/BookingForm.css'
 import '../components/QuickBooking.css'
@@ -141,5 +142,8 @@ export function TableNightsLive({ kind = 'table' }: { kind?: 'table' | 'class' }
   useEffect(() => { void load() }, [])
   if (error) return <div><p role="alert" className="text-ink-muted">{error}</p><CtaButton type="button" emphasis="secondary" className="mt-3" onClick={() => void load()}>Try again</CtaButton></div>
   if (!nights) return <p className="text-ink-muted" role="status">Loading upcoming nights. <noscript><a className="link" href={site.phoneHref}>Call {site.phone} to ask about a night.</a></noscript></p>
-  return <NightList nights={nights.filter(night => (night.kind ?? 'table') === kind)} paymentReady={paymentReady} empty={kind === 'class' ? 'No class dates are open right now. New classes appear here when Sergio schedules them.' : undefined}/>
+  const ofKind = nights.filter(night => (night.kind ?? 'table') === kind)
+  // In the prototype, examples stand in until Sergio publishes his first dates; he can set each one up from here.
+  if (!ofKind.length && IS_PROTOTYPE) return <NightPlaceholders kind={kind}/>
+  return <NightList nights={ofKind} paymentReady={paymentReady} empty={kind === 'class' ? 'No class dates are open right now. New classes appear here when Sergio schedules them.' : undefined}/>
 }

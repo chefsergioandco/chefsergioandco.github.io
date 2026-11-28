@@ -25,40 +25,40 @@
   "quality": "ok"
  },
  "guests-at-table": {
-  "src": "https://live.staticflickr.com/2233/2284683016_f41ca21a1e_b.jpg",
-  "landing": "https://www.flickr.com/photos/35034365374@N01/2284683016",
-  "title": "Indian dinner party - Table 1",
-  "creator": "nickgraywfu",
-  "license": "by-sa",
-  "license_version": "2.0",
-  "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
-  "provider": "flickr",
+  "src": "https://images.rawpixel.com/editor_1024/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvbHIvcHgxMDY2NjE4LWltYWdlLWt3dnkzdnltLmpwZw.jpg",
+  "landing": "https://www.rawpixel.com/image/5924911/photo-image-background-christmas-public-domain",
+  "title": "Free Thanksgiving table image",
+  "creator": "rawpixel",
+  "license": "cc0",
+  "license_version": "1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "provider": "rawpixel",
   "aspect": "3:2",
-  "quality": "weak: flash-lit snapshot; upgrade"
+  "quality": "ok: plated courses at a candlelit table; replaced a snapshot with an offensive gesture (2026-11-28)"
  },
  "class-hands": {
-  "src": "https://live.staticflickr.com/3010/2719986740_cbfd1051ed_b.jpg",
-  "landing": "https://www.flickr.com/photos/88583398@N00/2719986740",
-  "title": "Cooking 02",
-  "creator": "akeg",
-  "license": "by-sa",
-  "license_version": "2.0",
-  "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
-  "provider": "flickr",
+  "src": "https://cdn.stocksnap.io/img-thumbs/960w/QAD9KGYEFK.jpg",
+  "landing": "https://stocksnap.io/photo/couple-cooking-QAD9KGYEFK",
+  "title": "Couple Cooking",
+  "creator": "Direct Media",
+  "license": "cc0",
+  "license_version": "1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "provider": "StockSnap",
   "aspect": "3:2",
-  "quality": "weak: wide, not close on hands; upgrade"
+  "quality": "ok: two people cooking together at a kitchen counter; 960px source"
  },
  "catering-table": {
-  "src": "https://live.staticflickr.com/48/133891501_7384bdeeb2_b.jpg",
-  "landing": "https://www.flickr.com/photos/11121785@N00/133891501",
-  "title": "Table Setting",
-  "creator": "Tracy Hunter",
-  "license": "by",
-  "license_version": "2.0",
-  "license_url": "https://creativecommons.org/licenses/by/2.0/",
-  "provider": "flickr",
+  "src": "https://cdn.stocksnap.io/img-thumbs/960w/IDMY0C7HYT.jpg",
+  "landing": "https://stocksnap.io/photo/table-setup-IDMY0C7HYT",
+  "title": "Table Setup",
+  "creator": "WDnet Studio",
+  "license": "cc0",
+  "license_version": "1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "provider": "StockSnap",
   "aspect": "3:2",
-  "quality": "ok"
+  "quality": "ok: a set event table with candles and greenery; 960px source"
  },
  "mise-en-place": {
   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Ingredienti_per_il_pesto_Genovese_e_Pesto_Genovese_%28Ingridients_for_Pesto_Genovese_and_Pesto_genovese%29.jpg/1920px-Ingredienti_per_il_pesto_Genovese_e_Pesto_Genovese_%28Ingridients_for_Pesto_Genovese_and_Pesto_genovese%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -133,16 +133,16 @@
   "quality": "ok"
  },
  "sergios-table": {
-  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Breakfast_in_%C3%8Ele_d%27Orl%C3%A9ans_072.jpg/1920px-Breakfast_in_%C3%8Ele_d%27Orl%C3%A9ans_072.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-  "landing": "https://commons.wikimedia.org/wiki/File:Breakfast_in_%C3%8Ele_d%27Orl%C3%A9ans_072.jpg",
-  "title": "Breakfast in Île d'Orléans 072.jpg",
-  "creator": "Wilfredor",
+  "src": "https://cdn.stocksnap.io/img-thumbs/960w/3J13XAT5LM.jpg",
+  "landing": "https://stocksnap.io/photo/food-eat-3J13XAT5LM",
+  "title": "Food Eat",
+  "creator": "Brooke Lark",
   "license": "cc0",
-  "license_version": "cc0",
-  "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-  "provider": "Wikimedia Commons",
+  "license_version": "1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "provider": "StockSnap",
   "aspect": "3:2",
-  "quality": "ok: a home dining table, no host in frame"
+  "quality": "ok: a home table set with soup, bread and wine; 960px source"
  },
  "hero-dish": {
   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Paella_de_fruit_de_mer.jpg/1920px-Paella_de_fruit_de_mer.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",

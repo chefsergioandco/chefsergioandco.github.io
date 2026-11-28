@@ -131,6 +131,8 @@ export interface PublicBookingApi extends Omit<BookingApi, 'booking' | 'hold' | 
 export type PartyBand = { id: string; label: string; min: number; max: number; deposit: number | null }
 export type PlanningConfig = {
   partyBands: PartyBand[]
+  /** Dishes Sergio lists in Booking setup, shown one at a time on the dinner and catering pages. */
+  menuHighlights?: string[]
   planningFee: number | null
   checkoutMinutes: number | null
   postageAllowance: number | null

@@ -18,6 +18,7 @@ import ServiceOperations from './ServiceOperations'
 import Gifts from './Gifts'
 import { isOperationsView, type OperationsTarget } from './service-operations-types'
 import { operationsTargetFromHash, operationsTargetHash } from './operations-navigation'
+import { nightTemplateFromHash } from './night-template'
 import { getAdminNavigation } from './api-client'
 
 type WindowName = 'requests' | 'bookings' | 'calendar' | 'table' | 'payments' | 'gifts' | 'communications' | 'reviews' | 'rewards' | 'newsletter' | 'website' | 'activity' | 'privacy' | 'operations'
@@ -35,6 +36,8 @@ export default function App(){
  const {state,pending,businessDate:today,user,updatedAt,saveError,capabilities}=useAdmin()
  const [activeWindow,setActiveWindow]=useState<WindowName|null>(fromHash)
  const [help,setHelp]=useState(false)
+ // A public example's "Set up this class" link opens the evening editor filled in from it (read once, on arrival).
+ const [nightTemplate]=useState(()=>nightTemplateFromHash(location.hash))
  const [operationsTarget,setOperationsTarget]=useState<OperationsTarget|null>(()=>operationsTargetFromHash(location.hash))
  const [bookingScope,setBookingScope]=useState<'all'|'upcoming'>('all')
  const [menuOpen,setMenuOpen]=useState(false)
@@ -138,7 +141,7 @@ export default function App(){
    {activeWindow==='requests'&&<Bookings embedded initialStatus="requested"/>}
    {activeWindow==='bookings'&&<Bookings embedded initialScope={bookingScope} initialId={destination?.bookingId||destination?.recordId}/>}
    {activeWindow==='calendar'&&<Calendar embedded initialTab={destination?.view==='nights'?'nights':'calendar'} initialPanel={destination?.view==='booking-setup'||destination?.view==='working-hours'?destination.view:undefined}/>}
-   {activeWindow==='table'&&<Calendar embedded initialTab="nights"/>}
+   {activeWindow==='table'&&<Calendar embedded initialTab="nights" initialNight={nightTemplate}/>}
    {activeWindow==='website'&&<Website embedded/>}
    {activeWindow==='payments'&&<BillingRecords initialRecordId={destination?.recordId} initialBookingId={destination?.bookingId} initialFilter={billingFilter}/>}
    {activeWindow==='gifts'&&<Gifts initialPurchaseId={destination?.recordId} onSelectPurchase={recordId=>{const target:OperationsTarget={section:'gifts',...(recordId?{recordId}:{})};setOperationsTarget(target);history.replaceState(history.state,'',operationsTargetHash(target))}} onOpenBooking={bookingId=>openOperationsTarget({section:'bookings',bookingId})}/>}

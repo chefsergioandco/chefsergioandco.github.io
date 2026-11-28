@@ -5,9 +5,9 @@ import { Faq, FAQ } from '../components/Faq'
 import { DinnerMenuCard } from '../invitations/DinnerMenuCard'
 import { SAMPLE_DINNER_MENU } from '../invitations/menu-sample'
 import { CtaLink } from '../components/CallToAction'
+import { DishRotator } from '../components/DishRotator'
 import { Icon } from '../components/Icons'
 import { FromPrice, href, Photo, Policy, TBD, track } from '../components/ui'
-import { dishes } from '../content/menu'
 import { booking } from '../content/booking'
 import { site } from '../content/site'
 import { TableNightsLive } from '../booking/StatusPages'
@@ -17,7 +17,7 @@ function PageHero({ title, lead, slot, alt, cta, ctaHref, price, booking }: { ti
   return (
     <section>
       <div className="apron" />
-      <div className="wrap grid grid-cols-1 gap-10 py-12 md:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] md:items-center md:py-20">
+      <div className={`wrap grid grid-cols-1 gap-10 py-12 md:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] md:py-20 ${booking ? 'md:items-start' : 'md:items-center'}`}>
         <div>
           <h1 className="text-4xl sm:text-5xl">{title}</h1>
           <p className="mt-5 max-w-prose text-lg text-ink-muted">{lead}</p>
@@ -41,7 +41,9 @@ function PageHero({ title, lead, slot, alt, cta, ctaHref, price, booking }: { ti
             </div>
           )}
         </div>
-        <Photo slot={slot} alt={alt} priority sizes="(min-width: 768px) 45vw, 100vw" className="aspect-[3/2] w-full rounded-card" />
+        <div className={booking ? 'md:sticky md:top-[calc(var(--site-header-height,6.5rem)+1.5rem)]' : undefined}>
+          <Photo slot={slot} alt={alt} priority sizes="(min-width: 768px) 45vw, 100vw" className="aspect-[3/2] w-full rounded-card" />
+        </div>
       </div>
     </section>
   )
@@ -73,7 +75,7 @@ export function PrivateDining() {
         title={`Private dinners for ${site.formats.dinner.min} to ${site.formats.dinner.max}, cooked in your kitchen.`}
         lead={<>Not a fixed menu. Your menu. Tell Sergio what you love, what you're celebrating and who's coming, and he writes the menu around it. {whereLine}</>}
         slot="guests-at-table"
-        alt="Reference: guests at a dinner table mid-meal"
+        alt="Reference: plated courses at a candlelit dinner table"
         cta="Plan a dinner"
         ctaHref="/book/?type=dinner"
         booking={<BookingEntry format="dinner" />}
@@ -95,13 +97,9 @@ export function PrivateDining() {
           <h2 className="text-3xl">Good for</h2>
           <p className="mt-4 text-lg text-ink-muted">Birthdays and anniversaries, a holiday at home, a dinner for clients, a family trip in a rented house, or a Saturday with friends that deserves more than takeout.</p>
           <h2 className="mt-10 text-3xl">Dishes clients can ask for</h2>
-          <ul className="mt-4 space-y-1 font-display text-xl">
-            {dishes.map((d) => (
-              <li key={d.name} data-menu-item>
-                {d.name}
-              </li>
-            ))}
-          </ul>
+          <div className="mt-4">
+            <DishRotator label="Dishes clients can ask for" />
+          </div>
         </div>
         <div>
           <DinnerMenuCard document={SAMPLE_DINNER_MENU} />
@@ -120,7 +118,7 @@ export function CookingClasses() {
         title="Cook with Sergio."
         lead={<>Hands-on lessons from a chef with forty years of restaurant experience. Join a class Sergio has scheduled, learn techniques you'll keep using, then sit down together and eat what you made.</>}
         slot="class-hands"
-        alt="Reference: hands learning a technique at a kitchen counter"
+        alt="Reference: two people cooking together at a kitchen counter"
         cta="See class dates"
         ctaHref={site.hooks.classBookingUrl ?? '/cookingclasses/#class-dates'}
         price={<FromPrice k="classFromPerGuest" />}
@@ -182,7 +180,7 @@ export function Catering() {
         title={`Small event catering for ${site.formats.event.min} to ${site.formats.event.max} guests.`}
         lead="Menu, staff and a fully set table, arranged so you can host and enjoy the party at the same time."
         slot="catering-table"
-        alt="Reference: a table set with linens, glassware and a centerpiece"
+        alt="Reference: an event table set with candles, glassware and greenery"
         cta="Request a proposal"
         ctaHref="/book/?type=event"
         booking={<BookingEntry format="event" />}
@@ -208,16 +206,9 @@ export function Catering() {
           ))}
         </ul>
         <h2 className="mt-12 text-3xl">Dishes from past menus</h2>
-        <ul tabIndex={0} aria-label="Dishes from past menus" className="-mx-4 mt-6 flex snap-x gap-4 overflow-x-auto px-4 pb-2 md:mx-0 md:grid md:grid-cols-5 md:overflow-visible md:px-0 md:pb-0">
-          {dishes.map((d) => (
-            <li key={d.name} className="w-[42%] shrink-0 snap-start md:w-auto">
-              {d.slot && <Photo slot={d.slot} alt={`Reference photo for ${d.name}`} sizes="(min-width: 768px) 20vw, 50vw" className="aspect-[4/5] w-full rounded-card" />}
-              <p className="mt-2 font-display text-lg" data-menu-item>
-                {d.name}
-              </p>
-            </li>
-          ))}
-        </ul>
+        <div className="mt-4">
+          <DishRotator label="Dishes from past menus" />
+        </div>
       </section>
       <Faq items={[FAQ.cost, FAQ.included, FAQ.area, FAQ.ahead, FAQ.deposit]} />
     </>
@@ -232,7 +223,7 @@ export function SergiosTable() {
         title="Dinner at Sergio's table."
         lead="Some evenings Sergio opens his own table: one menu, one shared table at his home. Browse the evenings he has published and request seats. Sergio reviews each request before confirming."
         slot="sergios-table"
-        alt="Reference: a dining table set in a home dining room"
+        alt="Reference: a home table set with soup, bread and wine"
         cta="See upcoming nights"
         ctaHref="/sergios-table/#nights"
         price={<FromPrice k="tableFromPerGuest" unit="per seat" />}

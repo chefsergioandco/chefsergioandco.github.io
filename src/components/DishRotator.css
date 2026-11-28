@@ -1,0 +1,9 @@
+/* One dish at a time. The line keeps its height so the page doesn't move as names change length. */
+.dish-rotator {min-width:0;}
+.dish-rotator-list {display:grid;gap:.25rem;font-family:var(--f-display);font-size:1.25rem;line-height:1.35;}
+.dish-rotator-current {display:flex;align-items:center;min-height:2.6em;font-family:var(--f-display);font-size:clamp(1.6rem,1.2rem + 1.6vw,2.3rem);line-height:1.15;opacity:1;transform:none;transition:opacity .5s ease,transform .5s ease;}
+.dish-rotator-current[data-visible=false] {opacity:0;transform:translateY(.2em);}
+.dish-rotator-count {display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.35rem;}
+.dish-rotator-count>span {width:.4rem;height:.4rem;border-radius:999px;background:rgb(var(--c-ink)/.22);transition:background-color .3s;}
+.dish-rotator-count>span[data-active=true] {background:oklch(var(--c-cta));}
+@media (prefers-reduced-motion: reduce) {.dish-rotator-current,.dish-rotator-count>span {transition:none;}}
